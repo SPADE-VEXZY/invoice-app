@@ -1,14 +1,49 @@
-import Link from "next/link";
+"use client";
 
-const InventoryListActionBar = () => {
+import { X } from "lucide-react";
+import Link from "next/link";
+import { useRef } from "react";
+import { debounce } from "lodash";
+import { useRouter, useSearchParams } from "next/navigation";
+import { productApiUrl } from "@/services/product";
+
+const InventoryListActionBar = ({setFetchUrl}) => {
+  
+  const router = useRouter();
+  const searchParams = useSearchParams()
+  const searchRef = useRef("");
+
+  const handleChange = debounce((e) => {
+    const q = e.target.value;
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("q", q);
+    router.push(`?q=${params.get("q")}`);
+    setFetchUrl(`${productApiUrl}?limit=3&q=${params.get("q")}`);
+  }, 500);
+
+  const handleClear = () => {
+    router.push(`?`);
+    setFetchUrl(`${productApiUrl}?limit=3`);
+    searchRef.current.value = "";
+  };;
+
   return (
     <div className="flex justify-between items-center mb-5">
-      <div>
+      <div className="relative">
         <input
-          type="search"
+          ref={searchRef}
+          type="text"
+          onChange={handleChange}
           className="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg  border border-gray-300 focus:ring-blue-500 focus:border-blue-500  dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500"
           placeholder="Search Products..."
+          defaultValue={searchParams.get("q") || ""}
         />
+        {searchRef.current.value && (
+          <X
+            onClick={handleClear}
+            className=" size-4 text-red-500 absolute right-1.5 top-[50%] translate-y-[-50%]"
+          />
+        )}
       </div>
       <div>
         <Link

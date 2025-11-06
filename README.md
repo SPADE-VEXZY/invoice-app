@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Invoice App with API Auth
+
+Full‑stack Next.js application featuring authentication, a dashboard, and an inventory module (CRUD) backed by a REST API. Built with TypeScript, React 19, Next.js App Router, Tailwind CSS v4, Flowbite UI, SWR for data fetching, React Hook Form, and Zustand for client state.
+
+### Features
+- Authentication: login/register against external API (`NEXT_PUBLIC_API_URL`)
+- Protected dashboard (`/dashboard`) with sidebar
+- Inventory management: list, create, edit, delete products
+- Forms with validation via React Hook Form
+- Token persistence using Zustand + localStorage
+- Optimistic UI & revalidation with SWR
+- Top loading bar for route transitions
+
+### Tech Stack
+- Next.js 16 (App Router) + TypeScript
+- React 19, SWR, React Hook Form, Zustand
+- Tailwind CSS v4, Flowbite, Flowbite React
+- ESLint (Next config)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+ (or Bun)
+- Package manager: npm, pnpm, yarn, or bun
 
+### Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# install deps (choose one)
+npm install
+# pnpm install
+# yarn
+# bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment
+Create a `.env.local` in the project root:
+```bash
+NEXT_PUBLIC_API_URL=https://your-api.example.com/api
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Required endpoints (relative to `NEXT_PUBLIC_API_URL`):
+- POST `/login`
+- POST `/register`
+- CRUD `/products` (requires `Authorization: Bearer <token>`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Run
+```bash
+npm run dev
+# or: pnpm dev | yarn dev | bun dev
+```
+Open http://localhost:3000
 
-## Learn More
+### Build & Start
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Lint
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
+- `dev`: start dev server
+- `build`: production build
+- `start`: start production server
+- `lint`: run ESLint
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
+```
+src/
+  app/                 # Next.js App Router pages
+    login/             # /login
+    register/          # /register
+    dashboard/         # /dashboard and nested routes
+      inventory/       # /dashboard/inventory (+ create, [id], edit)
+  components/          # shared components (layouts, breadcrumbs)
+  features/
+    auth/              # auth pages and components
+    dashboard/         # dashboard layout/components
+    inventory/         # inventory UI (tables, forms, sections)
+  services/            # API calls (auth, product, profile)
+  stores/              # Zustand stores (token persistence)
+  styles/              # global styles (Tailwind)
+```
 
-## Deploy on Vercel
+## Key Modules
+- `src/services/auth.ts`: `login`, `register` using `NEXT_PUBLIC_API_URL`
+- `src/services/product.ts`: CRUD for `/products` with Bearer token from `useAccountStore`
+- `src/stores/useAccountStore.ts`: persists `token` to `localStorage`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Authentication Flow
+1. User registers or logs in → API returns JWT/opaque token
+2. Token is saved in Zustand store (persisted to `localStorage`)
+3. Requests to product endpoints include `Authorization: Bearer <token>`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## UI/UX
+- Tailwind CSS v4 utility classes
+- Flowbite components for consistent design
+- `nextjs-toploader` for route transition feedback
+
+## Notes
+- Ensure the API supports CORS for your dev origin
+- Inventory pages assume conventional REST responses (JSON)
+
+## License
+Add a license if you plan to open source.

@@ -13,7 +13,7 @@ const AuthLayout = ({
 }) => {
   const router = useRouter();
 
-  const { token } = useTokenStore.getState();
+  const token = useTokenStore.getState().token;
 
   useEffect(() => {
     if (!token) {

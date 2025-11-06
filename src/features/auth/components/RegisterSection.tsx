@@ -30,7 +30,6 @@ const RegisterSection: React.FC = () => {
   const onSubmit: SubmitHandler<RegisterFormInputs> = async (
     data: RegisterData
   ) => {
-    console.log(data);
     try {
       const response = await registerForm({
         name: data.name,

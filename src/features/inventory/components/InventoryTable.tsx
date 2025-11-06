@@ -1,9 +1,9 @@
 "use client";
 
-import useSWR from "swr";
 import InventoryTableRow from "./InventoryTableRow";
-import { fetchProducts, productApiUrl } from "@/services/product";
 import InventoryTableEmptyRow from "./InventoryTableEmptyRow";
+import InventoryTableSkeletonRow from "./InventoryTableSkeletonRow";
+import useProduct from "../hooks/useProduct";
 
 export interface Product {
   id: number;
@@ -14,14 +14,11 @@ export interface Product {
   updated_at: string;
 }
 
-const InventoryTable = () => {
-  const { data, isLoading } = useSWR(productApiUrl, fetchProducts);
+const InventoryTable = ({data, isLoading}) => {
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
 
   const products = data?.data;
+  console.log(products)
   return (
     <div className="relative overflow-x-auto">
       <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
@@ -37,18 +34,25 @@ const InventoryTable = () => {
             <th scope="col" className="px-6 py-3">
               Update At
             </th>
-            <th scope="col" className="px-6 py-3">
+            <th scope="col" className="px-6 py-3 text-end">
               Price
+            </th>
+            <th scope="col" className="px-6 py-3 text-end">
+              Action
             </th>
           </tr>
         </thead>
         <tbody>
-          {products && products.length > 0 ? (
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, idx) => (
+              <InventoryTableSkeletonRow key={idx} />
+            ))
+          ) : products && products.length > 0 ? (
             products.map((product: Product) => (
               <InventoryTableRow key={product.id} product={product} />
             ))
           ) : (
-            <InventoryTableEmptyRow/>
+            <InventoryTableEmptyRow />
           )}
         </tbody>
       </table>

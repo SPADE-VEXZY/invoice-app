@@ -1,4 +1,3 @@
-import React from "react";
 
 const InventoryTableEmptyRow = () => {
   return (
@@ -8,7 +7,7 @@ const InventoryTableEmptyRow = () => {
         colSpan={4}
         className="px-6 py-4 font-medium text-center text-gray-900 whitespace-nowrap dark:text-white"
       >
-        There is no product yet.
+        There is no product.
       </th>
     </tr>
   );
