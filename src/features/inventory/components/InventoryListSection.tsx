@@ -3,11 +3,13 @@
 import InventoryListActionBar from "./InventoryListActionBar";
 import InventoryTable from "./InventoryTable";
 import InventoryPagination from "./InventoryPagination";
-import useProduct from "../hooks/useProduct";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { fetchProducts, productApiUrl } from "@/services/product";
 import useSWR from "swr";
+
+export type SetFetchUrl = (url: string) => void;
+export type FetchUrl = string;
 
 const InventoryListSection = () => {
 
@@ -16,7 +18,7 @@ const InventoryListSection = () => {
   const [fetchUrl, setFetchUrl] = useState(
     `${productApiUrl}?limit=3&${searchParams.toString()}`
   );
-  const { data, isLoading, error } =  useSWR(
+  const { data, isLoading } =  useSWR(
     fetchUrl,
     fetchProducts
   );

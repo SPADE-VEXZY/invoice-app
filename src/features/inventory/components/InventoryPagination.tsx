@@ -2,17 +2,32 @@
 
 import { productApiUrl } from "@/services/product";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SetFetchUrl } from "./InventoryListSection";
 
+type InventoryPaginationProps = {
+  className?: string;
+  data: any;
+  setFetchUrl: SetFetchUrl;
+};
 
-const InventoryPagination = ({ className = "" , data, setFetchUrl,}) => {
+const InventoryPagination = ({
+  className = "",
+  data,
+  setFetchUrl,
+}: InventoryPaginationProps) => {
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
-  const searchParams = useSearchParams()
-  const router = useRouter()
+  const [limit, setLimit] = useState<string>("3");
+  useEffect(() => {
+    setLimit(searchParams.get("limit") || "3");
+  }, [searchParams]);
 
   const currentPage = searchParams.get("page") || "1";
+
   const lastPage = data?.meta?.last_page;
-  const limitSelectRef = useRef("");
+  const limitSelectRef = useRef<HTMLSelectElement>(null);
 
   const handleNext = () => {
     const nextUrl = data.links.next.replace("http://", "https://");
@@ -29,12 +44,12 @@ const InventoryPagination = ({ className = "" , data, setFetchUrl,}) => {
   };
 
   const handleLimit = () => {
-    const limit = limitSelectRef.current.value;
+    const limit = limitSelectRef?.current?.value;
     const searchParamsObj = Object.fromEntries(searchParams.entries());
     const newSearchParams = new URLSearchParams({
       ...searchParamsObj,
-      limit,
-      page: 1,
+      limit: limit || "",
+      page: "1",
     });
     setFetchUrl(`${productApiUrl}?${newSearchParams.toString()}`);
     router.push(`?${newSearchParams.toString()}`);
@@ -50,10 +65,11 @@ const InventoryPagination = ({ className = "" , data, setFetchUrl,}) => {
             id="countries"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full py-0.5 px-5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-gray-500 dark:focus:border-gray-500"
             onChange={handleLimit}
+            value={limit}
           >
-            <option defaultValue={"3"}>3</option>
-            <option value="5">5</option>
-            <option value="10">10</option>
+            <option value={"3"}>3</option>
+            <option value={"5"} >5</option>
+            <option value={'10'} >10</option>
           </select>
         </div>
         <div className="flex justify-center items-center gap-3">

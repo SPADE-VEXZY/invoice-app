@@ -6,12 +6,18 @@ import { useRef } from "react";
 import { debounce } from "lodash";
 import { useRouter, useSearchParams } from "next/navigation";
 import { productApiUrl } from "@/services/product";
+import type { SetFetchUrl } from "./InventoryListSection";
 
-const InventoryListActionBar = ({setFetchUrl}) => {
-  
+type InventoryListActionBarProps = {
+  setFetchUrl: SetFetchUrl
+};
+
+const InventoryListActionBar = ({
+  setFetchUrl,
+}: InventoryListActionBarProps) => {
   const router = useRouter();
-  const searchParams = useSearchParams()
-  const searchRef = useRef("");
+  const searchParams = useSearchParams();
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const handleChange = debounce((e) => {
     const q = e.target.value;
@@ -24,8 +30,8 @@ const InventoryListActionBar = ({setFetchUrl}) => {
   const handleClear = () => {
     router.push(`?`);
     setFetchUrl(`${productApiUrl}?limit=3`);
-    searchRef.current.value = "";
-  };;
+    searchRef.current?.value && (searchRef.current.value = "");
+  };
 
   return (
     <div className="flex justify-between items-center mb-5">
@@ -38,10 +44,10 @@ const InventoryListActionBar = ({setFetchUrl}) => {
           placeholder="Search Products..."
           defaultValue={searchParams.get("q") || ""}
         />
-        {searchRef.current.value && (
+        {searchRef.current?.value && (
           <X
             onClick={handleClear}
-            className=" size-4 text-red-500 absolute right-1.5 top-[50%] translate-y-[-50%]"
+            className="cursor-pointer size-4 text-red-500 absolute right-1.5 top-[50%] translate-y-[-50%]"
           />
         )}
       </div>
