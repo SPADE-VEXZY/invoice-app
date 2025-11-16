@@ -14,11 +14,24 @@ export interface Product {
   updated_at: string;
 }
 
-const InventoryTable = ({data, isLoading}) => {
+type ApiResponse = {
+  data: Product[];
+  // Add other properties from your API response if they exist
+  // e.g., pagination, total, etc.
+};
+
+type InventoryTableProps = {
+  data?: ApiResponse;
+  isLoading: boolean;
+};
+
+const InventoryTable = ({ data, isLoading }: InventoryTableProps) => {
 
 
   const products = data?.data;
-  console.log(products)
+  console.log(products);
+
+  //
   return (
     <div className="relative overflow-x-auto">
       <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">

@@ -50,8 +50,8 @@ const LoginSection: React.FC = () => {
           className="flex items-center mb-6 text-2xl font-semibold text-gray-900 dark:text-white"
         >
           <img
-            className="w-8 h-8 mr-2"
-            src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/logo.svg"
+            className="rounded-full mr-2"
+            src="favicon.ico"
             alt="logo"
           />
           Invoice App
@@ -157,7 +157,9 @@ const LoginSection: React.FC = () => {
                 disabled={isSubmitting}
                 type="submit"
                 className={`w-full text-white ${
-                  isSubmitting ? "bg-primary-500" : "bg-primary-600"
+                  isSubmitting
+                    ? "bg-primary cursor-not-allowed"
+                    : "bg-primary cursor-pointer"
                 }  focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800`}
               >
                 {isSubmitting ? "Loading..." : "Sign in"}

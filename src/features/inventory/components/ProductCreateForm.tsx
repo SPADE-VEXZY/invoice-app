@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { storeProduct } from "@/services/product";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -13,6 +14,8 @@ type ProductFormData = {
 };
 
 const ProductCreateForm = () => {
+  //
+
   const router = useRouter();
 
   const {
@@ -146,15 +149,13 @@ const ProductCreateForm = () => {
 
       {/* Submit button */}
       <div className="col-span-1">
-        <button
+        <Button
           type="submit"
           disabled={isSubmitting}
-          className={`text-white ${
-            isSubmitting ? "bg-blue-500" : "bg-blue-700 hover:bg-blue-800"
-          } focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800`}
+          className="w-[140px]"
         >
           {isSubmitting ? "Loading..." : "Create Product"}
-        </button>
+        </Button>
       </div>
     </form>
   );

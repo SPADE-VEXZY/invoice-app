@@ -1,6 +1,7 @@
 import useTokenStore from "@/stores/useAccountStore";
 
 export const productApiUrl = `${process.env.NEXT_PUBLIC_API_URL}/products`;
+export const profileApiUrl = `${process.env.NEXT_PUBLIC_API_URL}/user-profile`;
 
 export const fetchProducts = (...args: any) =>
   fetch(...args, {

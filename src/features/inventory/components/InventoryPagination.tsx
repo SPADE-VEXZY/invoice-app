@@ -16,6 +16,9 @@ const InventoryPagination = ({
   data,
   setFetchUrl,
 }: InventoryPaginationProps) => {
+
+
+  //
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -54,6 +57,8 @@ const InventoryPagination = ({
     setFetchUrl(`${productApiUrl}?${newSearchParams.toString()}`);
     router.push(`?${newSearchParams.toString()}`);
   };
+
+  //
 
   return (
     <>
