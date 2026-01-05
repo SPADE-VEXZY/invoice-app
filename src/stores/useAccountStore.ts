@@ -1,18 +1,18 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface TokenState {
+type TokenState = {
   token: string | null;
   setToken: (token: string) => void;
   clearToken: () => void;
-}
+};
 
 const useTokenStore = create<TokenState>()(
   persist(
     (set) => ({
       token: null,
 
-      setToken: (token) => set({ token }),
+      setToken: (token) => set({ token: token }),
 
       clearToken: () => set({ token: null }),
     }),

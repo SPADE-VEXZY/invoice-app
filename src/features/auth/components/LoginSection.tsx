@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
 
-interface LoginFormInputs {
+type LoginFormInputs = {
   email: string;
   password: string;
   remember?: boolean;
@@ -20,7 +20,7 @@ const LoginSection: React.FC = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors: formErrors, isSubmitting },
   } = useForm<LoginFormInputs>();
 
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
@@ -79,7 +79,7 @@ const LoginSection: React.FC = () => {
                 <input
                   type="email"
                   id="email"
-                  placeholder="name@company.com"
+                  placeholder="name@email.com"
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
@@ -89,9 +89,9 @@ const LoginSection: React.FC = () => {
                   })}
                   className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                 />
-                {errors.email && (
+                {formErrors.email && (
                   <p className="mt-1 text-sm text-red-500">
-                    {errors.email.message}
+                    {formErrors.email.message}
                   </p>
                 )}
               </div>
@@ -117,9 +117,9 @@ const LoginSection: React.FC = () => {
                   })}
                   className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                 />
-                {errors.password && (
+                {formErrors.password && (
                   <p className="mt-1 text-sm text-red-500">
-                    {errors.password.message}
+                    {formErrors.password.message}
                   </p>
                 )}
               </div>

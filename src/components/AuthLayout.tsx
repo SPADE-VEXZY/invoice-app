@@ -4,13 +4,12 @@ import useTokenStore from "@/stores/useAccountStore";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-const AuthLayout = ({
-  children,
-  className,
-}: {
+type AuthLayoutProps = {
   children: React.ReactNode;
   className?: string;
-}) => {
+};
+
+const AuthLayout = ({ children, className }: AuthLayoutProps) => {
   const router = useRouter();
 
   const token = useTokenStore.getState().token;
