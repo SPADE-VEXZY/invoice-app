@@ -1,12 +1,12 @@
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-export interface LoginData {
+export type LoginData = {
   email: string;
   password: string;
 }
 
-export interface RegisterData {
+export type RegisterData = {
   name: string;
   email: string;
   password: string;

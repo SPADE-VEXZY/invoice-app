@@ -79,7 +79,7 @@ const LoginSection: React.FC = () => {
                 <input
                   type="email"
                   id="email"
-                  placeholder="name@email.com"
+                  placeholder="example@email.com"
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
